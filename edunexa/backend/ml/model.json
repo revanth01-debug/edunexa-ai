@@ -1,0 +1,33 @@
+{
+  "name": "LinearRegression",
+  "features": [
+    "prev_sem_marks",
+    "attendance",
+    "assignment",
+    "internal",
+    "study_hours"
+  ],
+  "intercept": -4.123599327908835,
+  "coefficients": {
+    "prev_sem_marks": 0.33933084489550536,
+    "attendance": 0.15015372833018348,
+    "assignment": 0.11539744974040866,
+    "internal": 0.24431044556100456,
+    "study_hours": 1.8330125504382915
+  },
+  "metrics": {
+    "LinearRegression": {
+      "MAE": 3.207194121941472,
+      "RMSE": 4.015564803928513,
+      "R2": 0.8279621288009705
+    }
+  },
+  "importance": {
+    "prev_sem_marks": 0.12651189692665454,
+    "attendance": 0.055981450809491906,
+    "assignment": 0.043023351654498394,
+    "internal": 0.09108567161478297,
+    "study_hours": 0.6833976289945722
+  },
+  "data": "synthetic"
+}

@@ -1,0 +1,8 @@
+fastapi==0.115.12
+uvicorn[standard]
+sqlalchemy==1.4.54
+pydantic[email]==1.10.24
+python-multipart
+PyJWT
+pypdf
+python-docx

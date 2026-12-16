@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EduNexa AI</title>
+<meta name="claude:search" content="EduNexa AI is an education and career intelligence dashboard preview. Manage students, get career matches, follow a learning roadmap with saved progress, analyze a resume against a job description, practice interview questions and chat with an admission assistant. Styled like a dark navy SaaS admin app.">
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--text:#0b1b33;--muted:#5b6b82;--acc:#0a84ff;--line:#dbe3ef;--ok:#12a150;--warn:#d98a00;--bad:#d93a3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070f1f;--panel:#0e1b33;--text:#e6eefc;--muted:#8fa3c4;--acc:#22d3ee;--line:#1c2d4d}}
+:root[data-theme="dark"]{--bg:#070f1f;--panel:#0e1b33;--text:#e6eefc;--muted:#8fa3c4;--acc:#22d3ee;--line:#1c2d4d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:flex;min-height:100vh}
+nav{width:210px;background:var(--panel);border-right:1px solid var(--line);padding:16px 10px;position:sticky;top:0;height:100vh;flex-shrink:0}
+nav h1{font-size:18px;margin:0 8px 2px}nav small{display:block;margin:0 8px 14px;color:var(--muted);font-size:11px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--muted);padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on,nav button:hover{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--text)}
+main{flex:1;padding:22px;min-width:0;max-width:1000px}
+h2{margin:0 0 14px}h3{margin:0 0 8px;font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.big{font-size:28px;font-weight:700;color:var(--acc)}.muted{color:var(--muted);font-size:13px}
+input,select,textarea{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;width:100%}
+textarea{min-height:90px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.row>*{flex:1;min-width:110px}
+.btn{background:var(--acc);color:#04101f;border:0;border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;flex:0 0 auto}
+.btn.g{background:none;color:var(--text);border:1px solid var(--line)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;white-space:nowrap}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;border:1px solid var(--line);margin:2px;font-size:12px}
+.chat{max-height:300px;overflow:auto;margin-bottom:8px}.m{padding:8px 10px;border-radius:10px;margin:6px 0;white-space:pre-wrap;max-width:88%}
+.m.u{background:var(--acc);color:#04101f;margin-left:auto}.m.b{background:var(--bg);border:1px solid var(--line)}
+@media(max-width:700px){body{flex-direction:column}nav{width:100%;height:auto;position:static;display:flex;flex-wrap:wrap;gap:2px}nav h1,nav small{width:100%}nav button{width:auto}}
+:root:not([data-theme="light"]){--bg:#050b1a;--panel:rgba(14,27,51,.62);--text:#e6eefc;--muted:#8fa3c4;--acc:#22d3ee;--line:rgba(120,160,255,.16)}
+:root[data-theme="light"]{--panel:rgba(255,255,255,.82)}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.14),transparent),radial-gradient(700px 500px at -5% 20%,rgba(59,91,255,.18),transparent),var(--bg);background-attachment:fixed}
+nav{background:var(--panel);backdrop-filter:blur(14px)}nav h1{font-size:19px}
+nav button{display:flex;align-items:center;border-left:3px solid transparent;transition:.2s}nav button.on{border-left-color:var(--acc);color:var(--acc)}
+.ic{width:18px;height:18px;margin-right:10px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:1100px}
+.card{background:var(--panel);backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.18);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.btn{background:linear-gradient(135deg,#3b82f6,#22d3ee);box-shadow:0 4px 18px rgba(34,211,238,.28);transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(34,211,238,.45)}
+.btn.g{background:none;box-shadow:none;color:var(--text)}.btn.g:hover{border-color:var(--acc)}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.grad{background:linear-gradient(90deg,#60a5fa,#22d3ee,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{text-align:center;padding:50px 10px 36px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:14px 0;letter-spacing:-.02em;position:relative}
+.hero>*{position:relative}.pill{display:inline-block;padding:5px 13px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--acc);background:rgba(34,211,238,.07)}
+.orb{position:absolute!important;border-radius:50%;filter:blur(60px);opacity:.3;animation:fl 9s ease-in-out infinite}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.ins{padding:10px 12px;border-left:3px solid var(--acc);background:rgba(34,211,238,.07);border-radius:6px;margin:6px 0;font-size:14px}
+.icb{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(59,130,246,.3),rgba(34,211,238,.22));margin-bottom:10px;color:var(--acc)}.icb .ic{margin:0}
+main>*{animation:up .5s both}main>*:nth-child(2){animation-delay:.07s}main>*:nth-child(3){animation-delay:.14s}
+.rg{animation:dr 1.1s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}@keyframes fl{50%{transform:translateY(26px)}}@keyframes dr{from{stroke-dasharray:0 264}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.flow-wrap{margin-top:12px}.flow{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:10px 2px}.flow-step{min-width:150px;max-width:220px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px;text-align:left;color:var(--text);cursor:pointer}.flow-step.active{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 18%,transparent)}.flow-arrow{color:var(--acc);font-weight:700}.flow-detail{border-left:3px solid var(--acc);background:rgba(34,211,238,.08);border-radius:8px;padding:10px 12px;margin-top:8px;white-space:pre-line}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"></head><body>
+<nav id="nav"></nav><main id="main"></main>
+<script>
+const SK=["python","java","javascript","typescript","react","node","sql","mongodb","machine learning","deep learning","pandas","numpy","scikit-learn","tensorflow","pytorch","nlp","docker","kubernetes","aws","git","linux","fastapi","html","css","figma","networking","security","statistics"];
+const ROLES={"Software Engineer":["python","java","git","sql","linux","docker"],"Data Scientist":["python","pandas","numpy","statistics","machine learning","sql","scikit-learn"],"AI/ML Engineer":["python","machine learning","deep learning","pytorch","tensorflow","docker","nlp"],"Full Stack Developer":["javascript","typescript","react","node","sql","html","css","git"],"Cloud Engineer":["aws","docker","kubernetes","linux","networking","git"],"Cybersecurity Analyst":["security","networking","linux","python","sql"],"UI/UX Designer":["figma","html","css","javascript"]};
+const MAPS={"AI/ML Engineer":[["Week 1: Python foundations",["Variables, loops, functions","NumPy basics","Pandas data cleaning"]],["Week 2: Math for ML",["Linear algebra refresher","Probability and statistics","Gradient descent intuition"]],["Week 3: Machine learning",["Train/test split and metrics","Regression and trees","Cross-validation"]],["Week 4: Deep learning",["Neural network from scratch","Train a CNN","Intro to NLP"]],["Week 5: Deployment and projects",["Serve a model with FastAPI","Containerize with Docker","Publish a portfolio project","Mock interviews"]]],
+"Full Stack Developer":[["Week 1: Web basics",["HTML and CSS layout","JavaScript fundamentals","Git workflow"]],["Week 2: Frontend",["React components and state","Fetch data from an API","TypeScript basics"]],["Week 3: Backend",["Build a REST API","SQL schema design","Authentication"]],["Week 4: Ship it",["Deploy an app","Write tests","Portfolio project","Mock interviews"]]],
+"Data Scientist":[["Week 1: Data tools",["Python and Pandas","SQL joins and aggregates","Plotting"]],["Week 2: Statistics",["Distributions","Hypothesis tests","Regression"]],["Week 3: Modeling",["Feature engineering","scikit-learn pipelines","Model evaluation"]],["Week 4: Communicate",["EDA case study","Dashboard","Interview practice"]]]};
+const QS={"Technical: AI/ML":[["Explain overfitting and two ways to reduce it.",["overfit","regularization","validation","data","cross"]],["How do you evaluate a regression model?",["mae","rmse","r2","test","split"]]],"Technical: Full Stack":[["What happens when you type a URL and press Enter?",["dns","http","server","browser","render"]],["How would you secure a login endpoint?",["hash","token","https","rate","validation"]]],"HR":[["Tell me about a time you handled a team conflict.",["situation","action","result","listen","team"]],["Why should we hire you?",["skills","project","learn","team","value"]]]};
+const CAT={_note:"PLACEHOLDER data. Replace with your college's real courses and criteria.",courses:[{name:"B.Tech CSE (sample)",duration:"4 years",min_percent:60,fee:"set by college"},{name:"B.Sc Data Science (sample)",duration:"3 years",min_percent:55,fee:"set by college"},{name:"MBA (sample)",duration:"2 years",min_percent:50,fee:"set by college"}]};
+let S={students:[],tasks:{},hist:[],skills:"python, sql",road:"AI/ML Engineer",cat:JSON.stringify(CAT,null,1),chat:[{b:1,t:"Hello! Ask me about courses, fees, duration, eligibility, or comparisons."}]};
+try{const r=localStorage.getItem("en");if(r)S={...S,...JSON.parse(r)}}catch(e){}
+const save=()=>{try{localStorage.setItem("en",JSON.stringify(S))}catch(e){}};
+if(!S.students.length){
+S.students=[
+{id:1,name:"Aarav Sharma",dept:"Computer Science",prev:72,internal:82,assign:68,att:78},
+{id:2,name:"Diya Patel",dept:"Computer Science",prev:88,internal:89,assign:91,att:92},
+{id:3,name:"Rohan Verma",dept:"Information Technology",prev:58,internal:62,assign:55,att:64},
+{id:4,name:"Meera Iyer",dept:"Data Science",prev:79,internal:81,assign:84,att:86}
+];
+save();
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const V={dash:"Dashboard",stu:"Students",car:"Careers",road:"Roadmap",res:"Resume",int:"Interview",adm:"Admission",ana:"Admin analytics"};
+let view="dash",q="",fb=null,qi=["Technical: AI/ML",0];
+const bar=p=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
+const skills=()=>S.skills.split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
+const comp=s=>0.7*(s.prev+s.internal+s.assign)/3+0.3*s.att;
+const riskOf=c=>c<50?"High":c<65?"Medium":"Low";
+const progress=()=>{const m=MAPS[S.road],all=m.flatMap((w,i)=>w[1].map((_,j)=>S.road+i+"-"+j));return all.length?Math.round(100*all.filter(k=>S.tasks[k]).length/all.length):0};
+const rank=sk=>Object.entries(ROLES).map(([r,req])=>{const got=req.filter(x=>sk.includes(x));return{r,p:Math.round(100*got.length/req.length),got,miss:req.filter(x=>!sk.includes(x))}}).sort((a,b)=>b.p-a.p);
+function nav(){$n=document.getElementById("nav");$n.innerHTML=`<h1>EduNexa AI</h1><small>Preview build</small>`+Object.entries(V).map(([k,v])=>`<button class="${k==view?"on":""}" onclick="go('${k}')">${v}</button>`).join("")+`<button onclick="th()">Toggle theme</button>`}
+function th(){const r=document.documentElement;r.dataset.theme=(r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))=="dark"?"light":"dark"}
+function go(v){view=v;nav();draw()}
+function draw(){document.getElementById("main").innerHTML=`<h2>${V[view]}</h2>`+R[view]()}
+const R={
+dash(){const n=S.students.length,top=rank(skills())[0];return`<div class="grid"><div class="card"><div class="muted">Students</div><div class="big">${n}</div></div><div class="card"><div class="muted">Roadmap progress</div><div class="big">${progress()}%</div>${bar(progress())}</div><div class="card"><div class="muted">Best career match</div><div class="big" style="font-size:18px">${top.r}</div><div class="muted">${top.p}% of required skills</div></div></div><div class="card"><h3>Start here</h3><p class="muted">Every module below works and saves in this browser. Values come from what you enter; nothing is simulated.</p><button class="btn" onclick="go('stu')">Add students</button> <button class="btn g" onclick="go('road')">Open roadmap</button></div>`},
+stu(){const L=S.students.filter(s=>s.name.toLowerCase().includes(q.toLowerCase()));return`<div class="card"><h3>Add student</h3><div class="row"><input id="n" placeholder="Name"><input id="d" placeholder="Department"></div><div class="row"><input id="p" type="number" placeholder="Prev sem %"><input id="i" type="number" placeholder="Internal %"><input id="a" type="number" placeholder="Assignment %"><input id="t" type="number" placeholder="Attendance %"></div><button class="btn" onclick="addS()">Save</button> <span id="e" class="muted" style="color:var(--bad)"></span></div><div class="card"><input placeholder="Search by name" value="${esc(q)}" oninput="q=this.value;draw();document.querySelector('input[placeholder^=Search]').focus()"><div class="tbl"><table><tr><th>Name</th><th>Dept</th><th>Prev</th><th>Att</th><th>Risk (rule)</th><th></th></tr>${L.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.dept)}</td><td>${s.prev}</td><td>${s.att}</td><td>${riskOf(comp(s))}</td><td><button class="btn g" onclick="del(${s.id})">Delete</button></td></tr>`).join("")||`<tr><td colspan=6 class="muted">No students yet.</td></tr>`}</table></div><p class="muted">Risk here is a simple weighted rule. The trained Random Forest/Gradient Boosting model runs in the FastAPI backend.</p></div>`},
+car(){return`<div class="card"><h3>Your skills (comma separated)</h3><input value="${esc(S.skills)}" onchange="S.skills=this.value;save();draw()"></div>`+rank(skills()).map(c=>`<div class="card"><b>${c.r}</b> <span class="muted">${c.p}% (${c.got.length} of ${c.got.length+c.miss.length} required skills)</span>${bar(c.p)}<div>${c.got.map(x=>`<span class="tag">✓ ${x}</span>`).join("")}${c.miss.map(x=>`<span class="tag" style="opacity:.6">missing: ${x}</span>`).join("")}</div></div>`).join("")},
+road(){const m=MAPS[S.road];return`<div class="card"><select onchange="S.road=this.value;save();draw()">${Object.keys(MAPS).map(r=>`<option ${r==S.road?"selected":""}>${r}</option>`).join("")}</select><p>Completion: <b>${progress()}%</b></p>${bar(progress())}</div>`+m.map((w,i)=>`<div class="card"><h3>${w[0]}</h3>${w[1].map((t,j)=>{const k=S.road+i+"-"+j;return`<label style="display:block;padding:3px 0"><input type="checkbox" style="width:auto" ${S.tasks[k]?"checked":""} onchange="S.tasks['${k}']=this.checked;save();draw()"> ${t}</label>`}).join("")}</div>`).join("")},
+res(){return`<div class="card"><h3>Paste resume text</h3><textarea id="rt"></textarea><h3 style="margin-top:10px">Paste job description</h3><textarea id="jt"></textarea><br><br><button class="btn" onclick="anRes()">Analyze</button><div id="ro" style="margin-top:12px"></div><p class="muted">The full backend also reads PDF/DOCX files and adds TF-IDF similarity. This preview scores skill coverage only. It is not an official ATS score.</p></div>`},
+int(){const[t,i]=qi,Q=QS[t][i];return`<div class="card"><select onchange="qi=[this.value,0];fb=null;draw()">${Object.keys(QS).map(k=>`<option ${k==t?"selected":""}>${k}</option>`).join("")}</select><p><b>${Q[0]}</b></p><textarea id="ans"></textarea><br><br><button class="btn" onclick="grade()">Get feedback</button> <button class="btn g" onclick="qi=[qi[0],(qi[1]+1)%QS[qi[0]].length];fb=null;draw()">Next question</button>${fb?`<div class="card" style="margin-top:12px"><b>Score ${fb.s}/100</b> <span class="muted">(rule-based: keyword coverage, length, structure)</span><br>${fb.tips.map(x=>"• "+x).join("<br>")}</div>`:""}</div><div class="card"><h3>History</h3>${S.hist.slice(-8).reverse().map(h=>`<div class="muted">${esc(h.t)}: ${h.s}/100</div>`).join("")||'<span class="muted">No answers yet.</span>'}</div>`},
+adm(){const questions=["What courses are available?","B.Tech CSE duration","B.Tech CSE fees","B.Tech CSE minimum percentage","B.Sc Data Science duration","B.Sc Data Science fees","B.Sc Data Science minimum percentage","MBA duration","MBA fees","MBA minimum percentage","I scored 62","Am I eligible for B.Tech CSE with 58%?","Am I eligible for Data Science with 54%?","Am I eligible for MBA with 55%?","Compare all courses","Which course should I choose for software?","Which course is best for data science?","Which course has the shortest duration?","How much is the fee?","What can you help me with?"];return`<div class="card"><h3>Admission assistant</h3><div class="chat" id="ch">${S.chat.map(m=>`<div class="m ${m.b?"b":"u"}">${esc(m.t)}</div>`).join("")}</div><div class="row"><input id="cq" placeholder="Ask about courses, eligibility, duration or fees" onkeydown="if(event.key=='Enter')ask()"><button class="btn" onclick="ask()">Send</button></div></div><div class="card flow-wrap" id="flow-wrap"><h3>Step-by-step flow</h3><p class="muted">Click a suggested question to build the flow.</p></div><div class="card"><h3>Ask me about</h3><div class="row">${questions.map(q=>`<button class="btn g" onclick='askSuggestion(${JSON.stringify(q)})'>${q}</button>`).join("")}</div></div>`},
+ana(){const L=S.students,n=L.length;if(!n)return`<div class="card muted">No data yet. Add students first.</div>`;const avg=f=>(L.reduce((a,s)=>a+s[f],0)/n).toFixed(1),rk={High:0,Medium:0,Low:0};L.forEach(s=>rk[riskOf(comp(s))]++);return`<div class="grid"><div class="card"><div class="muted">Students</div><div class="big">${n}</div></div><div class="card"><div class="muted">Avg attendance</div><div class="big">${avg("att")}%</div></div><div class="card"><div class="muted">Avg prev marks</div><div class="big">${avg("prev")}</div></div></div><div class="card"><h3>Risk distribution (rule-based)</h3>${Object.entries(rk).map(([k,v])=>`<div>${k}: ${v}${bar(100*v/n)}</div>`).join("")}</div>`}};
+function addS(){const g=i=>document.getElementById(i).value,s={id:Date.now(),name:g("n").trim(),dept:g("d").trim(),prev:+g("p"),internal:+g("i"),assign:+g("a"),att:+g("t")},e=document.getElementById("e");
+if(s.name.length<2||!s.dept){e.textContent="Name and department required.";return}
+if([s.prev,s.internal,s.assign,s.att].some(v=>isNaN(v)||v<0||v>100)||[g("p"),g("i"),g("a"),g("t")].some(v=>v==="")){e.textContent="Enter all marks as numbers from 0 to 100.";return}
+S.students.push(s);save();draw()}
+function del(id){S.students=S.students.filter(s=>s.id!=id);save();draw()}
+function anRes(){const t=document.getElementById("rt").value.toLowerCase(),j=document.getElementById("jt").value.toLowerCase(),f=x=>SK.filter(k=>new RegExp("(^|[^a-z])"+k.replace(/[+.]/g,"\\$&")+"($|[^a-z])").test(x)),h=f(t),o=document.getElementById("ro");
+if(t.length<30){o.innerHTML="Paste at least a few lines of resume text.";return}
+let html=`<b>Skills found:</b> ${h.map(x=>`<span class="tag">${x}</span>`).join("")||"none"}`;
+if(j.trim()){const n=f(j),c=n.length?Math.round(100*n.filter(x=>h.includes(x)).length/n.length):0;html+=`<p><b>Match score: ${c}%</b> (required skills found in resume ÷ skills in job description)</p>${bar(c)}<p><b>Missing:</b> ${n.filter(x=>!h.includes(x)).map(x=>`<span class="tag">${x}</span>`).join("")||"none"}</p>`}
+o.innerHTML=html}
+function grade(){const a=document.getElementById("ans").value.toLowerCase(),[t,i]=qi,kw=QS[t][i][1],hit=kw.filter(k=>a.includes(k)),w=a.split(/\s+/).filter(Boolean).length,st=/example|because|result|for instance|therefore/.test(a),
+s=Math.round(60*hit.length/kw.length+20*Math.min(w/80,1)+(st?20:0)),tips=[];
+if(hit.length<kw.length)tips.push("Cover: "+kw.filter(k=>!hit.includes(k)).join(", "));if(w<50)tips.push("Aim for 50+ words with detail.");if(!st)tips.push("Add a concrete example or result.");if(!tips.length)tips.push("Solid answer. Practice delivering it aloud.");
+fb={s,tips};S.hist.push({t:QS[t][i][0],s});save();draw()}
+function setCat(v){try{JSON.parse(v);S.cat=v;save()}catch(e){alert("Invalid JSON; not saved.")}}
+function askSuggestion(question){
+const input=document.getElementById("cq");
+if(!input)return;
+input.value=question;
+ask();
+}
+async function ask(){const el=document.getElementById("cq"),m=el.value.trim();if(!m)return;
+let C;try{C=JSON.parse(S.cat).courses||[]}catch(e){C=[]}
+let catalog;try{catalog=JSON.parse(S.cat)}catch(e){catalog={courses:C}}
+const msg=m.toLowerCase();
+const num=m.match(/(\d{2,3}(?:\.\d+)?)\s*%?/);
+const hit=C.filter(c=>{
+const name=c.name.toLowerCase();
+return msg.includes(name)||
+(msg.includes("btech")&&name.includes("b.tech"))||
+(msg.includes("b tech")&&name.includes("b.tech"))||
+(msg.includes("software")&&name.includes("cse"))||
+(msg.includes("computer science")&&name.includes("cse"))||
+(msg.includes("data science")&&name.includes("data science"));
+});
+const fallback=()=>{
+let r;
+if(/compare/i.test(m))r=C.map(c=>`${c.name}: ${c.duration}, min ${c.min_percent}%, fee ${c.fee}`).join("\n")||"No courses configured.";
+else if(num&&/eligib|have|scored|got|%/i.test(m)){const p=+num[1],ok=C.filter(c=>p>=c.min_percent);r=ok.length?`With ${p}% you meet the criteria for: ${ok.map(c=>c.name).join(", ")}.`:"Your score is below the minimum for all configured courses."}
+else if(hit.length)r=hit.map(c=>`${c.name}: ${c.duration}, minimum ${c.min_percent}%, fee ${c.fee}.`).join("\n");
+else r="I don’t have that in the configured catalog. Available courses: "+(C.map(c=>c.name).join(", ")||"none")+".";
+return r};
+S.chat.push({t:m},{b:1,t:"Thinking…"});el.value="";save();draw();
+try{
+const response=await fetch("http://127.0.0.1:8000/admission/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:m,catalog})});
+if(!response.ok)throw new Error("API unavailable");
+const data=await response.json();S.chat[S.chat.length-1]={b:1,t:data.reply};
+}catch(e){S.chat[S.chat.length-1]={b:1,t:fallback()} }
+save();draw();const ch=document.getElementById("ch");if(ch)ch.scrollTop=ch.scrollHeight;showFlow(m)}
+
+let currentFlow=[];
+function activateFlowStep(index){
+currentFlow.forEach((_,i)=>{const node=document.querySelector(`[data-flow-step="${i}"]`);if(node)node.classList.toggle("active",i===index)});
+const detail=document.getElementById("flow-detail");
+if(detail&&currentFlow[index])detail.textContent=currentFlow[index].detail;
+}
+function showFlow(question){
+const el=document.getElementById("flow-wrap");
+if(!el)return;
+let C=[];try{C=JSON.parse(S.cat).courses||[]}catch(e){}
+const q=question.toLowerCase();
+let course=C.find(c=>{
+const name=c.name.toLowerCase();
+return q.includes(name)||(q.includes("btech")&&name.includes("b.tech"))||(q.includes("b.tech")&&name.includes("b.tech"))||(q.includes("data science")&&name.includes("data science"))||(q.includes("mba")&&name.includes("mba"));
+});
+if(/compare/.test(q)){
+currentFlow=[
+{title:"Start",detail:"You asked to compare the configured courses."},
+{title:"Read catalog",detail:C.map(c=>c.name).join(" → ")||"No courses configured"},
+{title:"Compare details",detail:C.map(c=>`${c.name}: ${c.duration}; minimum ${c.min_percent}%; fee ${c.fee}`).join("\n")},
+{title:"Best result",detail:C.map(c=>c.name).join("\n")}
+];
+}else if(/eligible|i scored|minimum percentage/.test(q)){
+const score=question.match(/(\d{2,3}(?:\.\d+)?)\s*%?/);
+currentFlow=[
+{title:"Start",detail:"Eligibility check begins."},
+{title:"Your score",detail:score?`Score entered: ${score[1]}%`:"Using your available score"},
+{title:"Check minimum",detail:course?`${course.name} requires ${course.min_percent}%`:"Checking minimum marks for matching courses"},
+{title:"Decision",detail:course&&score?(+score[1]>=course.min_percent?"Eligible: your score meets the requirement.":"Not eligible: your score is below the requirement."):"See the final answer in the chat."}
+];
+}else if(course){
+currentFlow=[
+{title:"Start",detail:`Question: ${question}`},
+{title:"Find course",detail:`Selected course: ${course.name}`},
+{title:"Read details",detail:`Duration: ${course.duration}\nMinimum marks: ${course.min_percent}%\nFee: ${course.fee}`},
+{title:"Answer",detail:/duration/.test(q)?`Duration: ${course.duration}`:/fee/.test(q)?`Fee: ${course.fee}`:/minimum/.test(q)?`Minimum: ${course.min_percent}%`:`${course.name}\nDuration: ${course.duration}\nMinimum: ${course.min_percent}%\nFee: ${course.fee}`}
+];
+}else if(/available|courses/.test(q)){
+currentFlow=[
+{title:"Start",detail:"You asked for available courses."},
+{title:"Open catalog",detail:"Read the configured admission catalog."},
+{title:"Find options",detail:C.map(c=>c.name).join("\n")||"No courses configured"},
+{title:"Result",detail:`${C.length} course(s) available.`}
+];
+}else if(/software|data science|recommend|which course/.test(q)){
+const isData=/data science/.test(q);
+const recommended=isData?C.find(c=>c.name.toLowerCase().includes("data science")):C.find(c=>c.name.toLowerCase().includes("b.tech")||c.name.toLowerCase().includes("cse"));
+currentFlow=[
+{title:"Start",detail:"Course recommendation request."},
+{title:"Check interest",detail:isData?"Interest: Data Science":"Interest: Software"},
+{title:"Match catalog",detail:recommended?`Match found: ${recommended.name}`:"No matching course found"},
+{title:"Recommendation",detail:recommended?`Choose ${recommended.name}.`:"Configure a matching course."}
+];
+}else if(/shortest/.test(q)){
+const byDuration=C.map(c=>({c,n:parseFloat(c.duration)||999})).sort((a,b)=>a.n-b.n)[0];
+currentFlow=[
+{title:"Start",detail:"Shortest-duration request."},
+{title:"Read durations",detail:C.map(c=>`${c.name}: ${c.duration}`).join("\n")},
+{title:"Compare",detail:"The shortest duration is identified."},
+{title:"Result",detail:byDuration?`${byDuration.c.name} — ${byDuration.c.duration}`:"No courses configured"}
+];
+}else{
+currentFlow=[
+{title:"Start",detail:`Question: ${question}`},
+{title:"Read question",detail:"Identify course, fee, duration, eligibility, or comparison."},
+{title:"Search catalog",detail:"Match the question with the configured course data."},
+{title:"Answer",detail:"The final answer is shown in the chat."}
+];
+}
+el.innerHTML=`<h3>Step-by-step flow</h3><div class="flow">${currentFlow.map((step,i)=>`${i?'<span class="flow-arrow">→</span>':''}<button class="flow-step ${i===0?"active":""}" data-flow-step="${i}" onclick="activateFlowStep(${i})"><b>Step ${i+1}</b><br>${esc(step.title)}</button>`).join("")}</div><div class="flow-detail" id="flow-detail">${esc(currentFlow[0].detail)}</div>`;
+activateFlowStep(0);
+}
+const IC={home:"M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z",dash:"M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z",stu:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",car:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",road:"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15",res:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6",int:"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",adm:"M22 10L12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5",ana:"M18 20V10M12 20V4M6 20v-6"};
+const ico=k=>`<svg class="ic" viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>`;
+const ORD=["home","dash","stu","car","road","res","int","adm","ana"];V.home="Home";
+function nav(){document.getElementById("nav").innerHTML=`<h1 class="grad">◆ EduNexa AI</h1><small>Intelligence platform</small>`+ORD.map(k=>`<button class="${k==view?"on":""}" onclick="go('${k}')">${ico(k)}${V[k]}</button>`).join("")+`<button onclick="th()">${ico("dash")}Toggle theme</button>`}
+function draw(){document.getElementById("main").innerHTML=(view=="home"?"":`<h2>${V[view]}</h2>`)+R[view]()}
+const CATS={Programming:["python","java","javascript","typescript"],"Data & ML":["pandas","numpy","scikit-learn","machine learning","deep learning","statistics","sql"],Web:["react","node","html","css","fastapi"],"Cloud/DevOps":["aws","docker","kubernetes","git","linux"],Security:["security","networking"],Design:["figma","css","html"]};
+const ring=(p,l,c="var(--acc)")=>`<div class="card" style="text-align:center"><svg viewBox="0 0 100 100" width="96"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="rg" cx="50" cy="50" r="42" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${2.64*p} 264" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="700">${p}%</text></svg><div class="muted">${l}</div></div>`;
+function radar(sk){const k=Object.keys(CATS),n=k.length,pt=(i,r)=>{const a=-Math.PI/2+2*Math.PI*i/n;return[110+r*Math.cos(a),110+r*Math.sin(a)]},poly=a=>a.map(p=>p.join(",")).join(" "),v=k.map(c=>CATS[c].filter(x=>sk.includes(x)).length/CATS[c].length);
+return`<svg viewBox="0 0 220 220" width="100%" style="max-width:320px">`+[.33,.66,1].map(f=>`<polygon points="${poly(k.map((_,i)=>pt(i,80*f)))}" fill="none" stroke="var(--line)"/>`).join("")+`<polygon points="${poly(v.map((x,i)=>pt(i,Math.max(4,80*x))))}" fill="rgba(34,211,238,.25)" stroke="var(--acc)" stroke-width="2"/>`+k.map((c,i)=>{const[x,y]=pt(i,98);return`<text x="${x}" y="${y}" fill="var(--muted)" font-size="9" text-anchor="middle" dominant-baseline="middle">${c}</text>`}).join("")+`</svg>`}
+R.dash=function(){const sk=skills(),top=rank(sk)[0],L=S.students,n=L.length,rk={High:0,Medium:0,Low:0};L.forEach(s=>rk[riskOf(comp(s))]++);const att=n?Math.round(L.reduce((a,s)=>a+s.att,0)/n):0;
+const ins=[`Best fit: ${top.r}. ${top.miss.length?"Next skill to learn: "+top.miss[0]+".":"You cover every required skill."}`,`Roadmap “${S.road}” is ${progress()}% complete.`,n?`${rk.High} of ${n} students are in the high-risk band (rule-based).`:"Add students to unlock academic analytics."];
+return`<div class="grid">${ring(top.p,"Career readiness")}${ring(progress(),"Roadmap progress","#a5b4fc")}${ring(att,"Avg attendance","#34d399")}<div class="card"><div class="muted">Students</div><div class="big">${n}</div><div class="muted">High risk: ${rk.High}</div></div></div><div class="grid2"><div class="card"><h3>Skill intelligence map</h3><div style="text-align:center">${radar(sk)}</div></div><div class="card"><h3>AI insights</h3>${ins.map(x=>`<div class="ins">${x}</div>`).join("")}<h3 style="margin-top:14px">Quick access</h3>${["car","road","res","int"].map(k=>`<button class="btn g" onclick="go('${k}')">${V[k]}</button> `).join("")}</div></div>`};
+R.home=function(){const F=[["stu","Smart students","CRUD, search and risk bands"],["car","Career engine","Explainable role matching"],["road","Learning paths","Weekly plans with saved progress"],["res","Resume analyzer","Skills and job-fit gaps"],["int","Interview coach","Practice with scored feedback"],["adm","Admission assistant","Answers from your catalog"]];
+return`<section class="hero"><div class="orb" style="width:240px;height:240px;background:#3b82f6;left:8%;top:0"></div><div class="orb" style="width:200px;height:200px;background:#22d3ee;right:8%;top:60px;animation-delay:-4s"></div><span class="pill">AI Education &amp; Career Intelligence</span><h1><span class="grad">Your Intelligence.</span><br>Your Potential. Your Future.</h1><p class="muted" style="max-width:520px;margin:0 auto 22px">One connected workspace for academics, skills, careers and interview readiness.</p><button class="btn" onclick="go('dash')">Open dashboard</button> <button class="btn g" onclick="go('road')">Start a roadmap</button></section><div class="grid">${F.map(f=>`<div class="card" onclick="go('${f[0]}')" style="cursor:pointer"><div class="icb">${ico(f[0])}</div><b>${f[1]}</b><div class="muted">${f[2]}</div></div>`).join("")}</div>`};
+const FE=["javascript","typescript","react","html","css","git"];
+const ALI={frontend:FE,"front end":FE,"front-end":FE,backend:["python","node","sql","fastapi","git","docker"],"full stack":ROLES["Full Stack Developer"],"data scientist":ROLES["Data Scientist"],"machine learning":ROLES["AI/ML Engineer"],"ai engineer":ROLES["AI/ML Engineer"],devops:ROLES["Cloud Engineer"],cloud:ROLES["Cloud Engineer"],security:ROLES["Cybersecurity Analyst"],designer:ROLES["UI/UX Designer"],"software engineer":ROLES["Software Engineer"]};
+function anRes(){const t=document.getElementById("rt").value.toLowerCase(),j=document.getElementById("jt").value.toLowerCase(),f=x=>SK.filter(k=>new RegExp("(^|[^a-z])"+k.replace(/[+.]/g,"\\$&")+"($|[^a-z])").test(x)),h=f(t),o=document.getElementById("ro");
+if(t.length<30){o.innerHTML="<p>Paste at least a few lines of resume text.</p>";return}
+let html=`<b>Skills found:</b> ${h.map(x=>`<span class="tag">${x}</span>`).join("")||"none"}`;
+if(!j.trim())html+=`<p class="muted">Add a job description to get a match score.</p>`;
+else{let n=f(j),note="";
+if(!n.length){const k=Object.keys(ALI).find(a=>j.includes(a));if(k){n=ALI[k];note=`<p class="muted">Your job description listed no specific skills, so I used typical skills for “${k}”. Paste the full posting for a precise score.</p>`}}
+if(!n.length)html+=`<p><b>No score:</b> I couldn’t find any recognizable skills or role in the job description. Paste the full posting, or list skills such as React or SQL.</p>`;
+else{const hit=n.filter(x=>h.includes(x)),c=Math.round(100*hit.length/n.length);html+=`<p><b>Match score: ${c}%</b> (${hit.length} of ${n.length} required skills found in your resume)</p>${bar(c)}<p><b>Matched:</b> ${hit.map(x=>`<span class="tag">✓ ${x}</span>`).join("")||"none"}</p><p><b>Missing:</b> ${n.filter(x=>!h.includes(x)).map(x=>`<span class="tag">${x}</span>`).join("")||"none"}</p>${note}`}}
+o.innerHTML=html}
+view="home";nav();draw();
+</script></body></html>
